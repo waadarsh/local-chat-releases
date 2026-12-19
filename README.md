@@ -15,14 +15,14 @@ Private AI chat that runs entirely on your Android phone. The models run on the 
     <td align="center"><img src="images/streaming.gif" width="190" alt="A reply being written"></td>
     <td align="center"><img src="images/tool-call.png" width="190" alt="A reply that used the calculator tool"></td>
     <td align="center"><img src="images/confirm.png" width="190" alt="The app asks before it sets an alarm"></td>
-    <td align="center"><img src="images/add-menu.png" width="190" alt="The add menu: file, picture, photo, JSON mode"></td>
+    <td align="center"><img src="images/add-menu.png" width="190" alt="The add menu: file, picture, photo, paste, JSON mode"></td>
     <td align="center"><img src="images/npu-detected.png" width="190" alt="Device details: Hexagon NPU found"></td>
   </tr>
   <tr>
     <td align="center"><sub>A reply streaming in</sub></td>
     <td align="center"><sub>A tool call (calculator)</sub></td>
     <td align="center"><sub>Asks before it acts</sub></td>
-    <td align="center"><sub>Attach a file, picture, photo or JSON mode</sub></td>
+    <td align="center"><sub>Attach a file, picture or photo, paste, or JSON mode</sub></td>
     <td align="center"><sub>NPU detected</sub></td>
   </tr>
 </table>
@@ -33,9 +33,9 @@ This repository holds the **downloads** of Local Chat. The app itself is closed 
 
 ## Status
 
-Local Chat is a **beta**, written and tested by one person, mainly on one phone. Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
+Local Chat is a **beta**, written and tested by one person, mainly on one phone (speed tests also on a second). Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
 
-Current version: **0.19.4**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+Current version: **0.19.5**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
 
 **Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
 
@@ -134,11 +134,12 @@ Omnilingual picks the writing system itself, and its Hindi errors come mostly fr
 
 | Permission | Why | When |
 |---|---|---|
-| All files access | To keep models in `LocalChat/models`, where you can see and manage them. The app does not read your other files. | Only if you switch it on. |
+| All files access | To keep models in `LocalChat/models`, where you can see and manage them. It also lets the file search tool look at file names when you ask the assistant to find a file; the app never reads what is inside your other files. | Only if you switch it on. |
 | Microphone | To turn speech into text, in Transcribe and with the microphone button. The sound is processed on the phone. | Only while you record. |
 | Contacts | So the model can look up a name you asked about. | Only when a reply uses the contacts tool, after you allow it. |
 | Calendar | So the model can read your events for a question you asked. | Same. |
-| Alarms | To set an alarm you confirmed. | Only after you tap Confirm. |
+| Photos | So the assistant can find photos by name, album or date. It sees the names, dates and albums, not the pictures. | Only when a reply uses photo search, after you allow it. |
+| Alarms | To set an alarm or timer you confirmed. | Only after you tap Confirm. |
 | Notifications | To show download progress. | At your first download. |
 | Install unknown apps | To install Local Chat's own update when you tap Install. | Only for updates. |
 
@@ -156,6 +157,8 @@ The app goes online in only these cases:
 1. **Model downloads and link checks** (Hugging Face), only when you start them.
 2. **The update check** (GitHub), once a day when the app opens, or when you tap Check for updates. You can switch it off.
 3. **MCP servers**, only if you add one yourself in Settings, MCP servers. When a reply uses one of its tools, the app sends that tool's name and the words the model wrote for it (which can include words from your message) to that server over https, and the server's answer comes back and is saved in the chat. Tools that change something ask you first. A key you type for a server is stored encrypted on the phone and sent only to that server. The app never adds a server itself.
+
+Web search and maps are not the app going online: after you tap Confirm, your browser or map app opens with the words the model wrote, and that app does the rest.
 
 The websites involved see what any website sees: your internet address and what was asked for. The full policy is in the app (Settings, About, Privacy policy).
 
@@ -175,7 +178,7 @@ Free to install and use, not to copy or modify. Read [LICENSE](LICENSE).
 ## Roadmap
 
 Not promises, and in no fixed order:
-- **Phone tools:** look up a contact and open the dialer, write a text message ready to send, and read your notifications, each with a confirm step.
+- **More phone tools:** read your notifications, with a confirm step. Editing or deleting an alarm, and calling other apps' functions directly, need Android's AppFunctions, which today only system apps may call; Local Chat will use them if Android opens them to ordinary apps.
 - **Longer chats:** keep a long conversation going by summarising the old turns instead of forgetting them.
 - **Long files:** answer from a long document by finding the right parts (retrieval) instead of reading all of it.
 - **Voice mode:** talk and listen, hands free.
