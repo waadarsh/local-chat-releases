@@ -10,12 +10,24 @@ Private AI chat that runs entirely on your Android phone. The models run on the 
 [![llama.cpp](https://img.shields.io/badge/engine-llama.cpp-lightgrey?style=flat-square)](THIRD_PARTY_NOTICES.md)
 [![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-<p align="center">
-  <img src="images/chat-tools.png" width="22%" alt="A reply that used a tool">
-  <img src="images/confirm.png" width="22%" alt="The app asks before a tool changes something">
-  <img src="images/add-sheet.png" width="22%" alt="The add menu: file, picture, photo, JSON mode">
-  <img src="images/device-details.png" width="22%" alt="Device details in Settings, About">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="images/streaming.gif" width="190" alt="A reply being written"></td>
+    <td align="center"><img src="images/tool-call.png" width="190" alt="A reply that used the calculator tool"></td>
+    <td align="center"><img src="images/confirm.png" width="190" alt="The app asks before it sets an alarm"></td>
+    <td align="center"><img src="images/add-menu.png" width="190" alt="The add menu: file, picture, photo, JSON mode"></td>
+    <td align="center"><img src="images/npu-detected.png" width="190" alt="Device details: Hexagon NPU found"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A reply streaming in</sub></td>
+    <td align="center"><sub>A tool call (calculator)</sub></td>
+    <td align="center"><sub>Asks before it acts</sub></td>
+    <td align="center"><sub>Attach a file, picture, photo or JSON mode</sub></td>
+    <td align="center"><sub>NPU detected</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Screenshots: Samsung Galaxy S23, Qwen3.5 2B, about 33 tokens/s on the NPU.</sub></p>
 
 This repository holds the **downloads** of Local Chat. The app itself is closed source; see [LICENSE](LICENSE).
 
@@ -56,17 +68,37 @@ Author: Aadarsh Unni Wilson.
 
 ## Models and speed
 
-Sizes are the files you download. Speed is how fast a reply is written (tokens per second) on the Galaxy S23, measured on the NPU; n/a means not measured yet. GPU and CPU speeds have not been measured.
+Measured on a Samsung Galaxy S23 (Snapdragon 8 Gen 2), screen on, with the llama.cpp benchmark tool (b13267) over adb, so the numbers are close to, but not exactly, what the app shows. **Reading** is how fast the model takes in a prompt of 512 tokens; **writing** is how fast it produces a reply (128 tokens), in tokens per second. Higher is better; writing speed is what you feel while a reply streams in. The GPU and CPU rows are what the app uses if there is no NPU.
 
-| Model | Download | Speed (NPU) | Good for |
+| Model (Q4_0) | Processor | Reading | Writing |
 |---|---|---|---|
-| Qwen3.5 2B | 1.2 GB (+ 0.7 GB vision add-on) | about 33 tokens/s | General chat, thinking, files, pictures, tools |
-| LFM3 1.7B | 1.0 GB | n/a | Fast chat |
-| Gemma 4 E2B | 2.8 GB (+ 0.6 GB vision add-on) | about 26 tokens/s | Best at tools and MCP; needs about 2.8 GB of free memory to load |
-| Qwen3-ASR 0.6B | 0.8 GB (+ 0.2 GB audio add-on) | n/a | Transcribe: English, Hindi and more |
-| Omnilingual ASR 1B | 1.0 GB | n/a | Transcribe: Malayalam, Tamil and other Indian languages |
+| Qwen3.5 2B | NPU | 3,264 | 35.2 |
+| Qwen3.5 2B | GPU | 105 | 14.4 |
+| Qwen3.5 2B | CPU (3 threads) | 90 | 14.6 |
+| LFM3 1.7B | NPU | 3,712 | 42.3 |
+| LFM3 1.7B | GPU | 112 | 15.8 |
+| LFM3 1.7B | CPU (3 threads) | 113 | 22.2 |
+| Gemma 4 E2B | NPU | 2,966 | 27.5 |
 
-Limits to know about: replies can be wrong, models this small make mistakes with arithmetic and multi-step tasks (the calculator tool exists for that), transcription of Malayalam and Tamil is less accurate than English, and very small print on scanned pages may not be read.
+In the app, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per second. Gemma 4 was measured once, on the NPU only, in a separate test. The CPU rows are the best of the 3, 4, 5 and 8 thread runs (3 threads was fastest); the CPU test ran the phone to about 60 °C and was stopped early. Not measured yet: the Gemma GPU and CPU speeds, and speed over a long chat. The S26 Ultra: results coming.
+
+| Model | Download | Good for |
+|---|---|---|
+| Qwen3.5 2B | 1.2 GB (+ 0.7 GB vision add-on) | General chat, thinking, files, pictures, tools |
+| LFM3 1.7B | 1.0 GB | Fast chat |
+| Gemma 4 E2B | 2.8 GB (+ 0.6 GB vision add-on) | Best at tools and MCP; needs about 2.8 GB of free memory to load |
+| Qwen3-ASR 0.6B | 0.8 GB (+ 0.2 GB audio add-on) | Transcribe: English, Hindi and more. Malayalam is not supported |
+| Omnilingual ASR 1B | 1.0 GB | Transcribe: Malayalam, Tamil and other Indian languages |
+
+**Transcription accuracy** was measured on the S23 (CPU) with 14 short read-aloud clips from the public FLEURS set: 8 Malayalam, 3 Tamil, 3 Hindi. WER is the share of words wrong, CER the share of letters wrong; lower is better. This is a small test, so treat it as a rough guide.
+
+| Model | Malayalam WER / CER | Tamil WER / CER | Hindi WER / CER | Time per clip |
+|---|---|---|---|---|
+| Omnilingual ASR 1B | 8.9 % / 4.0 % | 6.9 % / 4.0 % | 43.7 % / 52.6 % | about 2.5 s |
+| Omnilingual ASR 300M | 12.5 % / 6.9 % | 47.7 % / 34.8 % | 46.7 % / 55.6 % | about 1.2 s |
+| Qwen3-ASR 0.6B | 106 % / 114 % | CER over 100 % | CER about 8 % | 3 to 5 s |
+
+Omnilingual picks the writing system itself, and its Hindi errors come mostly from one clip that came out partly in Urdu letters. Long recordings lose words, so Transcribe splits them into pieces of up to 20 to 30 seconds. Other limits: replies can be wrong, models this small make mistakes with arithmetic and multi-step tasks (the calculator tool exists for that), and very small print on scanned pages may not be read.
 
 ## Install
 
