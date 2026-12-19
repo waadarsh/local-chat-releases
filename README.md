@@ -35,7 +35,7 @@ This repository holds the **downloads** of Local Chat. The app itself is closed 
 
 Local Chat is a **beta**, written and tested by one person, mainly on one phone (speed tests also on a second). Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
 
-Current version: **0.20.0**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+Current version: **0.20.1**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
 
 **Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
 
