@@ -4,39 +4,96 @@ Private AI chat that runs entirely on your Android phone. The models run on the 
 
 [![Latest release](https://img.shields.io/github/v/release/waadarsh/local-chat-releases?style=flat-square&label=latest)](https://github.com/waadarsh/local-chat-releases/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/waadarsh/local-chat-releases/total?style=flat-square&label=downloads)](https://github.com/waadarsh/local-chat-releases/releases)
-[![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#requirements)
+[![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#requirements-and-tested-devices)
+[![Status](https://img.shields.io/badge/status-beta-orange?style=flat-square)](#status)
 [![Runs on device](https://img.shields.io/badge/AI-runs%20on%20your%20phone-5B8DEF?style=flat-square)](#privacy)
-[![Snapdragon NPU](https://img.shields.io/badge/Snapdragon-NPU%20%7C%20GPU%20%7C%20CPU-E4002B?style=flat-square)](#requirements)
 [![llama.cpp](https://img.shields.io/badge/engine-llama.cpp-lightgrey?style=flat-square)](THIRD_PARTY_NOTICES.md)
 [![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
+<p align="center">
+  <img src="images/chat-tools.png" width="22%" alt="A reply that used a tool">
+  <img src="images/confirm.png" width="22%" alt="The app asks before a tool changes something">
+  <img src="images/add-sheet.png" width="22%" alt="The add menu: file, picture, photo, JSON mode">
+  <img src="images/device-details.png" width="22%" alt="Device details in Settings, About">
+</p>
+
 This repository holds the **downloads** of Local Chat. The app itself is closed source; see [LICENSE](LICENSE).
+
+## Status
+
+Local Chat is a **beta**, written and tested by one person, mainly on one phone. Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
+
+Current version: **0.19.0** (adds MCP servers). Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+
+**Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
+
+Author: Aadarsh Unni Wilson.
 
 ## Features
 
-- **Chat with thinking**, with replies that stream as they are written, and a per-model memory guard so the phone stays responsive.
-- **Pictures, scanned pages and files**: attach images (vision add-on), PDF, DOCX, TXT and Markdown.
-- **Tools**: calculator, date and time, your saved chats, memory notes, calendar and contacts (after you allow them), alarms and calendar events (after you confirm).
+- **Chat with thinking**, replies that stream as they are written, and a memory guard so the phone stays responsive.
+- **Pictures, scanned pages and files**: attach images (needs a model's vision add-on), PDF, DOCX, TXT and Markdown.
+- **Tools**: calculator, date and time, your saved chats, memory notes, calendar and contacts (after you allow them), alarms and calendar events (after you confirm). A light bulb button turns thinking on or off.
+- **MCP servers**: add an MCP server by its web address (Settings, MCP servers) and its tools join the chat. Read-only tools run at once; anything else asks you first. Works best with Gemma 4.
+- **Speak a message**: the microphone button writes what you say into the message box, on the phone.
 - **Memory notes** that carry across chats, under your control.
 - **Transcribe**: speak or pick an audio file. Qwen3-ASR for English, Hindi and more; Omnilingual ASR for Malayalam, Tamil and other Indian languages, found automatically.
 - **JSON mode**: replies forced to match a schema.
-- **Models in `LocalChat/models`** on your phone, where you can see them (needs All files access); or inside the app.
+- **Models in `LocalChat/models`** on your phone, where you can see them (needs All files access), or inside the app.
 - **Report a reply** that is harmful or wrong; reports stay on your phone.
-- **Material 3 Expressive** design with a settings screen split into Models, Performance, Response style and About.
 
-## Requirements
+## Requirements and tested devices
 
 - Android 12 (API 31) or newer.
 - A Snapdragon 8 Gen 2 or newer phone for the NPU (Hexagon v73 to v85). Other phones can use the GPU or CPU, more slowly.
 - About 1.5 to 3 GB of free memory while a model runs, and 1 to 2 GB of storage per model.
 
+| Phone | Android | Status |
+|---|---|---|
+| Samsung Galaxy S23 (SM-S911B, Snapdragon 8 Gen 2) | 17 | Developed and tested on it. |
+| Samsung Galaxy S26 Ultra | n/a | Results coming. |
+| Phones without a Snapdragon NPU | | Not tested yet. The GPU or CPU path is expected to be slower. |
+
+## Models and speed
+
+Sizes are the files you download. Speed is how fast a reply is written (tokens per second) on the Galaxy S23, measured on the NPU; n/a means not measured yet. GPU and CPU speeds have not been measured.
+
+| Model | Download | Speed (NPU) | Good for |
+|---|---|---|---|
+| Qwen3.5 2B | 1.2 GB (+ 0.7 GB vision add-on) | about 33 tokens/s | General chat, thinking, files, pictures, tools |
+| LFM3 1.7B | 1.0 GB | n/a | Fast chat |
+| Gemma 4 E2B | 2.8 GB (+ 0.6 GB vision add-on) | about 26 tokens/s | Best at tools and MCP; needs about 2.8 GB of free memory to load |
+| Qwen3-ASR 0.6B | 0.8 GB (+ 0.2 GB audio add-on) | n/a | Transcribe: English, Hindi and more |
+| Omnilingual ASR 1B | 1.0 GB | n/a | Transcribe: Malayalam, Tamil and other Indian languages |
+
+Limits to know about: replies can be wrong, models this small make mistakes with arithmetic and multi-step tasks (the calculator tool exists for that), transcription of Malayalam and Tamil is less accurate than English, and very small print on scanned pages may not be read.
+
 ## Install
 
 1. Download `LocalChat-<version>.apk` from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest).
-2. Optional but recommended: check the file against `LocalChat-<version>.apk.sha256` from the same release.
+2. Check the file against `LocalChat-<version>.apk.sha256` from the same release.
    On Windows: `Get-FileHash .\LocalChat-<version>.apk -Algorithm SHA256`. On Linux or macOS: `sha256sum LocalChat-<version>.apk`.
-3. Open the file on your phone and allow your browser or Files app to install apps when Android asks.
-4. In the app, open **Settings, Models, Add model** and download a model (Qwen3.5 2B is a good start).
+3. Optional, for a first install: check who signed it. Every release is signed with the same key, whose certificate fingerprint (SHA-256) is
+   `74:0A:D4:8B:99:BC:3D:4C:0E:59:33:BB:40:F3:75:09:DB:E2:B4:1F:79:5A:24:8A:6E:49:B1:71:5A:5A:9A:B4`
+   (`apksigner verify --print-certs LocalChat-<version>.apk` shows it).
+4. Open the file on your phone and allow your browser or Files app to install apps when Android asks. Google Play Protect may say it has not seen the app before; that is expected for an app that is not on Google Play.
+5. In the app, open **Settings, Models, Add model** and download a model (Qwen3.5 2B is a good start).
+
+**Where to get it:** download Local Chat only from this repository's [Releases](https://github.com/waadarsh/local-chat-releases/releases), until it is published on Google Play. For now it is a file you install yourself ("sideloading"). Android only updates an app over one signed with the same key, so keep installing from here.
+
+## Why the app asks for each permission
+
+| Permission | Why | When |
+|---|---|---|
+| All files access | To keep models in `LocalChat/models`, where you can see and manage them. The app does not read your other files. | Only if you switch it on. |
+| Microphone | To turn speech into text, in Transcribe and with the microphone button. The sound is processed on the phone. | Only while you record. |
+| Contacts | So the model can look up a name you asked about. | Only when a reply uses the contacts tool, after you allow it. |
+| Calendar | So the model can read your events for a question you asked. | Same. |
+| Alarms | To set an alarm you confirmed. | Only after you tap Confirm. |
+| Notifications | To show download progress. | At your first download. |
+| Install unknown apps | To install Local Chat's own update when you tap Install. | Only for updates. |
+
+You can turn each one off in Android's settings.
 
 ## Updates
 
@@ -44,12 +101,37 @@ Local Chat checks this repository for a newer release at most once a day when it
 
 ## Privacy
 
-Nothing leaves your phone except model downloads and link checks (Hugging Face) and the update check (GitHub). There are no accounts, ads or analytics. Read the full policy in the app: Settings, About, Privacy policy.
+In short: there is no account, no server of ours, no ads, no analytics and no crash reporting. Your chats, memory notes, pictures, recordings, calendar and contacts stay on the phone.
 
-## Models
+The app goes online in only these cases:
+1. **Model downloads and link checks** (Hugging Face), only when you start them.
+2. **The update check** (GitHub), once a day when the app opens, or when you tap Check for updates. You can switch it off.
+3. **MCP servers**, only if you add one yourself in Settings, MCP servers. When a reply uses one of its tools, the app sends that tool's name and the words the model wrote for it (which can include words from your message) to that server over https, and the server's answer comes back and is saved in the chat. Tools that change something ask you first. A key you type for a server is stored encrypted on the phone and sent only to that server. The app never adds a server itself.
 
-Models are not part of the app; you download them. Each keeps its own licence. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The websites involved see what any website sees: your internet address and what was asked for. The full policy is in the app (Settings, About, Privacy policy).
+
+## Your data, and removing it
+
+- **Chats, memory notes, reported replies and the app's log** are kept inside the app, on the phone only. Delete a chat, clear the memory, or clear the log from within the app. **Uninstalling the app removes all of this.**
+- **Models** are in `LocalChat/models` on your phone's storage if you allowed All files access (or inside the app otherwise). That folder stays after uninstalling; delete it yourself to free the space.
 
 ## Licence
 
-Free to install and use, not to copy or modify. Read [LICENSE](LICENSE). Open-source components keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Free to install and use, not to copy or modify. Read [LICENSE](LICENSE).
+
+- **Sharing:** please do not pass the APK on or host it elsewhere; point people to the Releases page instead. All rights are reserved.
+- **Open-source components** keep their own licences, in short: llama.cpp and ggml (MIT), ONNX Runtime (MIT), Android Jetpack, Kotlin and PdfBox-Android (Apache 2.0). The model licences are Apache 2.0 for Qwen3.5, Qwen3-ASR, Gemma 4 and Omnilingual (Meta), and the LFM Open License for LFM3 (free below a revenue limit, read it). Full texts and details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the app (Settings, About, Licenses).
+- **Qualcomm Hexagon:** the NPU path uses Qualcomm's Hexagon libraries that come with the llama.cpp build. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Roadmap
+
+Not promises, and in no fixed order:
+- **Phone tools:** look up a contact and open the dialer, write a text message ready to send, and read your notifications, each with a confirm step.
+- **Longer chats:** keep a long conversation going by summarising the old turns instead of forgetting them.
+- **Long files:** answer from a long document by finding the right parts (retrieval) instead of reading all of it.
+- **Voice mode:** talk and listen, hands free.
+- **Google Play:** a release on the Play Store.
+
+## Source code
+
+Local Chat is closed source today. It might be opened later.

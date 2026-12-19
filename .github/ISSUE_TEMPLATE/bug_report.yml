@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Local Chat does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. **Do not paste private chats, contacts, calendar entries or recordings.** Describe what happened instead, or blank out the private parts.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings, About shows it (for example 0.19.0).
+    validations: {required: true}
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      description: For example Galaxy S23, Android 16.
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes:
+      label: Model in use
+      description: For example Qwen3.5 2B, Gemma 4 E2B.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, what did you expect, what happened?
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines (optional)
+      description: Settings, About, Logs can copy them. Check them for private words first.
+blank_issues_enabled: false
