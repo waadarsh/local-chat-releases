@@ -90,9 +90,9 @@ In the app on the S23, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per se
 | Qwen3.5 2B | NPU | 4,830 | 45.2 | 32.2 °C |
 | Qwen3.5 2B | GPU | 238 | 29.6 | 34.0 °C |
 | Qwen3.5 2B | CPU | 131 | 24.2 | 35.2 °C |
-| LFM3 1.7B | NPU | 3,928 | 52.2 | not recorded |
-| LFM3 1.7B | GPU | 218 | 31.3 | not recorded |
-| LFM3 1.7B | CPU | 154 | 31.0 | up to 36.6 °C |
+| LFM3 1.7B | NPU | 3,928 | 52.2 | 36.6 °C |
+| LFM3 1.7B | GPU | 218 | 31.3 | 36.6 °C |
+| LFM3 1.7B | CPU | 154 | 31.0 | 35.2 °C |
 | Gemma 4 E2B | NPU | 4,220 | 35.7 | 37.2 °C |
 | Gemma 4 E2B | GPU | 278 | 23.4 | 31.2 °C |
 | Gemma 4 E2B | CPU | 208 | 18.4 | 34.8 °C |
