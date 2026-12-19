@@ -35,7 +35,7 @@ This repository holds the **downloads** of Local Chat. The app itself is closed 
 
 Local Chat is a **beta**, written and tested by one person, mainly on one phone (speed tests also on a second). Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
 
-Current version: **0.19.5**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+Current version: **0.20.0**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
 
 **Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
 
@@ -46,6 +46,8 @@ Author: Aadarsh Unni Wilson.
 - **Chat with thinking**, replies that stream as they are written, and a memory guard so the phone stays responsive.
 - **Pictures, scanned pages and files**: attach images (needs a model's vision add-on), PDF, DOCX, TXT and Markdown.
 - **Tools**: calculator, date and time, your saved chats, memory notes, calendar and contacts (after you allow them), and alarms, timers, calendar events, the dialer, text messages, web search and maps (after you confirm). It can also find photos and files by name. The assistant asks you a question when it needs one, such as which contact, and carries on from your answer. Settings, Phone abilities shows which of these your phone can do and which app answers each. A light bulb button turns thinking on or off.
+- **Reminders**: say "remind me every weekday at 8 to check my email" and, after you confirm, a notification appears at that time; tapping it opens a new chat with the reminder. It can come a few minutes late, comes back after the phone restarts, and only starts a chat. Settings, Reminders lists them, with pause and delete.
+- **Result cards**: what a tool finds is also shown as a card above the reply: photo thumbnails (tap to open in your gallery), files, calendar events, and a timer you started. The pictures are shown on screen only and never go to the model.
 - **Paste**: the + menu has Paste for copied text or a picture, and a keyboard can paste a picture into the message box.
 - **MCP servers**: add an MCP server by its web address (Settings, MCP servers) and its tools join the chat. Read-only tools run at once; anything else asks you first. Works best with Gemma 4.
 - **Speak a message**: the microphone button writes what you say into the message box, on the phone.
@@ -140,7 +142,8 @@ Omnilingual picks the writing system itself, and its Hindi errors come mostly fr
 | Calendar | So the model can read your events for a question you asked. | Same. |
 | Photos | So the assistant can find photos by name, album or date. It sees the names, dates and albums, not the pictures. | Only when a reply uses photo search, after you allow it. |
 | Alarms | To set an alarm or timer you confirmed. | Only after you tap Confirm. |
-| Notifications | To show download progress. | At your first download. |
+| Notifications | To show download progress, and the reminders you asked for. | At your first download or your first reminder. |
+| Run after restart | To set your reminders again after the phone restarts or the app is updated. Android grants this without asking; nothing runs except putting the reminders back. | Only if you have reminders. |
 | Install unknown apps | To install Local Chat's own update when you tap Install. | Only for updates. |
 
 You can turn each one off in Android's settings.
@@ -151,7 +154,7 @@ Local Chat checks this repository for a newer release at most once a day when it
 
 ## Privacy
 
-In short: there is no account, no server of ours, no ads, no analytics and no crash reporting. Your chats, memory notes, pictures, recordings, calendar and contacts stay on the phone.
+In short: there is no account, no server of ours, no ads, no analytics and no crash reporting. Your chats, memory notes, pictures, recordings, calendar, contacts and reminders stay on the phone.
 
 The app goes online in only these cases:
 1. **Model downloads and link checks** (Hugging Face), only when you start them.
