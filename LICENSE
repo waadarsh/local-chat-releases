@@ -1,0 +1,32 @@
+Local Chat - Licence
+
+Copyright (c) 2026 Aadarsh. All rights reserved.
+
+1. What you may do. You may download the officially released Local Chat app
+   (the "App") and install and use it, unmodified, on devices you own or
+   control, free of charge, for your own personal use.
+
+2. What you may not do. Except where the law gives you the right regardless of
+   this licence, you may not copy, modify, merge, translate, decompile,
+   disassemble or reverse engineer the App or its source code, create
+   derivative works of it, redistribute, sell, rent, lease, sublicense or
+   publish it or any part of it, or remove any notice from it. The App's source
+   code is not licensed to you at all.
+
+3. Third-party software and models. The App contains and uses software that
+   belongs to other people and is licensed under its own terms (for example
+   llama.cpp, ONNX Runtime and the Android Jetpack libraries). Those terms are
+   listed in THIRD_PARTY_NOTICES.md and in the App under Settings, About,
+   Licenses. This licence does not change them and does not apply to them.
+   Language models you download are not part of the App; each is licensed by
+   its authors.
+
+4. No warranty. The App is provided "as is", without warranty of any kind. Its
+   replies are written by an AI model, can be wrong, and are not medical, legal
+   or financial advice. To the extent the law allows, the author is not liable
+   for any damage arising from the use of the App.
+
+5. Ending. This licence ends automatically if you break it. Then you must
+   delete the App.
+
+All rights not expressly granted are reserved.
