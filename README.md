@@ -64,7 +64,7 @@ Author: Aadarsh Unni Wilson.
 | Phone | Android | Status |
 |---|---|---|
 | Samsung Galaxy S23 (SM-S911B, Snapdragon 8 Gen 2) | 17 | Developed and tested on it. |
-| Samsung Galaxy S26 Ultra (10.8 GB) | 17 | Speed test run on the NPU, GPU and CPU (see the speed section); Gemma 4 works on the NPU and CPU; on the GPU it works since the 0.19.2 fix (it needs about 3.3 GB free). |
+| Samsung Galaxy S26 Ultra (10.8 GB) | 17 | Speed test run on the NPU, GPU and CPU (see the speed section); Gemma 4 works on the NPU, GPU and CPU (the GPU needs about 3.3 GB free and has worked since the 0.19.2 fix). |
 | Phones without a Snapdragon NPU | | Not tested yet. The GPU or CPU path is expected to be slower. |
 
 ## Models and speed
@@ -83,7 +83,7 @@ Measured on a Samsung Galaxy S23 (Snapdragon 8 Gen 2), screen on, with the llama
 
 In the app on the S23, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per second, Gemma 4 about 26 on the NPU and about 8 on the CPU (one short reply each). Gemma 4 was measured once, on the NPU only, in a separate test. The CPU rows are the best of the 3, 4, 5 and 8 thread runs (3 threads was fastest); the CPU test ran the phone to about 60 °C and was stopped early. Not measured yet: the Gemma GPU and CPU speeds, and speed over a long chat. The S26 Ultra numbers are in the next table.
 
-**Samsung Galaxy S26 Ultra** (10.8 GB of memory), measured with the app's own **Speed test** (Settings, Performance) on version 0.19.0; the Gemma 4 GPU row was measured later, on a version with the 0.19.2 fix. It reads and writes a short prompt three times, so the numbers are not directly comparable with the S23 table above, which used the llama.cpp benchmark tool. Heat is the phone's temperature after the test.
+**Samsung Galaxy S26 Ultra** (10.8 GB of memory), measured with the app's own **Speed test** (Settings, Performance) on version 0.19.0; the Gemma 4 GPU and CPU rows were measured later, on version 0.19.4. It reads and writes a short prompt three times, so the numbers are not directly comparable with the S23 table above, which used the llama.cpp benchmark tool. Heat is the phone's temperature after the test.
 
 | Model | Processor | Reading | Writing | Heat after |
 |---|---|---|---|---|
@@ -95,9 +95,9 @@ In the app on the S23, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per se
 | LFM3 1.7B | CPU | 154 | 31.0 | up to 36.6 °C |
 | Gemma 4 E2B | NPU | 4,220 | 35.7 | 37.2 °C |
 | Gemma 4 E2B | GPU | 278 | 23.4 | 31.2 °C |
-| Gemma 4 E2B | CPU | not run yet | | |
+| Gemma 4 E2B | CPU | 208 | 18.4 | 34.8 °C |
 
-**Gemma 4 and the GPU.** On the S26 Ultra the Gemma GPU run loaded and was then ended by Android, because the app sized the chat without counting all the memory the GPU needs (the model, a second copy of its token table and the GPU's working space, about 3.3 GB in all for Gemma 4 with a short chat, from the app's size estimates). Version 0.19.2 counts all of it, so a chat that does not fit is refused with a clear message instead of crashing. That fix has been checked on the S23 only as far as it can be: Gemma 4 needs about 3.3 GB free on the GPU, and the S23 has about 2.7 GB free next to its media server, so it was refused cleanly and could not be run. On the S26 Ultra, Gemma 4 now runs on the GPU: it reads about 278 tokens per second and writes about 23.4 in the Speed test, which took 21.9 seconds in all, and the phone was at 31.2 °C afterwards. Gemma 4 on the S26 CPU has not been run yet.
+**Gemma 4 and the GPU.** On the S26 Ultra the Gemma GPU run loaded and was then ended by Android, because the app sized the chat without counting all the memory the GPU needs (the model, a second copy of its token table and the GPU's working space, about 3.3 GB in all for Gemma 4 with a short chat, from the app's size estimates). Version 0.19.2 counts all of it, so a chat that does not fit is refused with a clear message instead of crashing. That fix has been checked on the S23 only as far as it can be: Gemma 4 needs about 3.3 GB free on the GPU, and the S23 has about 2.7 GB free next to its media server, so it was refused cleanly and could not be run. On the S26 Ultra, Gemma 4 now runs on the GPU: it reads about 278 tokens per second and writes about 23.4 in the Speed test, which took 21.9 seconds in all, and the phone was at 31.2 °C afterwards. On the S26 CPU it reads about 208 tokens per second and writes about 18.4, in 28.3 seconds in all, and the phone was at 34.8 °C afterwards (33.2 °C before).
 
 | Model | Download | Good for |
 |---|---|---|
