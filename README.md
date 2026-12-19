@@ -35,7 +35,7 @@ This repository holds the **downloads** of Local Chat. The app itself is closed 
 
 Local Chat is a **beta**, written and tested by one person, mainly on one phone. Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
 
-Current version: **0.19.0** (adds MCP servers). Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+Current version: **0.19.4**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
 
 **Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
 
@@ -45,7 +45,8 @@ Author: Aadarsh Unni Wilson.
 
 - **Chat with thinking**, replies that stream as they are written, and a memory guard so the phone stays responsive.
 - **Pictures, scanned pages and files**: attach images (needs a model's vision add-on), PDF, DOCX, TXT and Markdown.
-- **Tools**: calculator, date and time, your saved chats, memory notes, calendar and contacts (after you allow them), alarms and calendar events (after you confirm). A light bulb button turns thinking on or off.
+- **Tools**: calculator, date and time, your saved chats, memory notes, calendar and contacts (after you allow them), and alarms, timers, calendar events, the dialer, text messages, web search and maps (after you confirm). It can also find photos and files by name. The assistant asks you a question when it needs one, such as which contact, and carries on from your answer. Settings, Phone abilities shows which of these your phone can do and which app answers each. A light bulb button turns thinking on or off.
+- **Paste**: the + menu has Paste for copied text or a picture, and a keyboard can paste a picture into the message box.
 - **MCP servers**: add an MCP server by its web address (Settings, MCP servers) and its tools join the chat. Read-only tools run at once; anything else asks you first. Works best with Gemma 4.
 - **Speak a message**: the microphone button writes what you say into the message box, on the phone.
 - **Memory notes** that carry across chats, under your control.
@@ -63,7 +64,7 @@ Author: Aadarsh Unni Wilson.
 | Phone | Android | Status |
 |---|---|---|
 | Samsung Galaxy S23 (SM-S911B, Snapdragon 8 Gen 2) | 17 | Developed and tested on it. |
-| Samsung Galaxy S26 Ultra | n/a | Results coming. |
+| Samsung Galaxy S26 Ultra (10.8 GB) | 17 | Speed test run on the NPU, GPU and CPU (see the speed section); Gemma 4 works on the NPU and CPU; on the GPU it needs about 3.3 GB free (fix in 0.19.2 and later, not yet confirmed on this phone). |
 | Phones without a Snapdragon NPU | | Not tested yet. The GPU or CPU path is expected to be slower. |
 
 ## Models and speed
@@ -80,7 +81,23 @@ Measured on a Samsung Galaxy S23 (Snapdragon 8 Gen 2), screen on, with the llama
 | LFM3 1.7B | CPU (3 threads) | 113 | 22.2 |
 | Gemma 4 E2B | NPU | 2,966 | 27.5 |
 
-In the app, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per second. Gemma 4 was measured once, on the NPU only, in a separate test. The CPU rows are the best of the 3, 4, 5 and 8 thread runs (3 threads was fastest); the CPU test ran the phone to about 60 °C and was stopped early. Not measured yet: the Gemma GPU and CPU speeds, and speed over a long chat. The S26 Ultra: results coming.
+In the app on the S23, Qwen3.5 2B on the NPU writes about 33 to 35 tokens per second, Gemma 4 about 26 on the NPU and about 8 on the CPU (one short reply each). Gemma 4 was measured once, on the NPU only, in a separate test. The CPU rows are the best of the 3, 4, 5 and 8 thread runs (3 threads was fastest); the CPU test ran the phone to about 60 °C and was stopped early. Not measured yet: the Gemma GPU and CPU speeds, and speed over a long chat. The S26 Ultra numbers are in the next table.
+
+**Samsung Galaxy S26 Ultra** (10.8 GB of memory), measured with the app's own **Speed test** (Settings, Performance) on version 0.19.0. It reads and writes a short prompt three times, so the numbers are not directly comparable with the S23 table above, which used the llama.cpp benchmark tool. Heat is the phone's temperature after the test.
+
+| Model | Processor | Reading | Writing | Heat after |
+|---|---|---|---|---|
+| Qwen3.5 2B | NPU | 4,830 | 45.2 | 32.2 °C |
+| Qwen3.5 2B | GPU | 238 | 29.6 | 34.0 °C |
+| Qwen3.5 2B | CPU | 131 | 24.2 | 35.2 °C |
+| LFM3 1.7B | NPU | 3,928 | 52.2 | not recorded |
+| LFM3 1.7B | GPU | 218 | 31.3 | not recorded |
+| LFM3 1.7B | CPU | 154 | 31.0 | up to 36.6 °C |
+| Gemma 4 E2B | NPU | 4,220 | 35.7 | 37.2 °C |
+| Gemma 4 E2B | GPU | crashed before the 0.19.2 fix, not confirmed since | | |
+| Gemma 4 E2B | CPU | not run yet | | |
+
+**Gemma 4 and the GPU.** On the S26 Ultra the Gemma GPU run loaded and was then ended by Android, because the app sized the chat without counting all the memory the GPU needs (the model, a second copy of its token table and the GPU's working space, about 3.3 GB in all for Gemma 4 with a short chat, from the app's size estimates). Version 0.19.2 counts all of it, so a chat that does not fit is refused with a clear message instead of crashing. That fix has been checked on the S23 only as far as it can be: Gemma 4 needs about 3.3 GB free on the GPU, and the S23 has about 2.7 GB free next to its media server, so it was refused cleanly and could not be run. Whether Gemma 4 now runs on the S26 GPU is not confirmed, so for now it is the NPU (and the CPU) that work.
 
 | Model | Download | Good for |
 |---|---|---|
