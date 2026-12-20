@@ -1,6 +1,6 @@
 # Third-party notices
 
-Local Chat contains or uses the software and models below. They keep their own licences; Local Chat's own licence (see `LICENSE`) does not apply to them.
+Ryz.AI (formerly Local Chat) contains or uses the software and models below. They keep their own licences; Ryz.AI's own licence (see `LICENSE`) does not apply to them.
 The same list is in the app under Settings, About, Licenses.
 
 ## Software in the app
