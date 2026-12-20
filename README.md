@@ -35,7 +35,7 @@ This repository holds the **downloads** of Local Chat. The app itself is closed 
 
 Local Chat is a **beta**, written and tested by one person, mainly on one phone (speed tests also on a second). Expect rough edges. New versions come out as features are finished, often within days of each other. What changed in each version is in the [release notes](https://github.com/waadarsh/local-chat-releases/releases) and in the app (Settings, About, What's new).
 
-Current version: **0.20.1**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
+Current version: **0.21.0**. Download it from the [latest release](https://github.com/waadarsh/local-chat-releases/releases/latest); notes for every version are on the [releases page](https://github.com/waadarsh/local-chat-releases/releases).
 
 **Found a bug?** [Open an issue](https://github.com/waadarsh/local-chat-releases/issues/new?template=bug_report.yml). Please say the app version, your phone, the model and what you did, and **do not paste private chats**.
 
@@ -50,9 +50,9 @@ Author: Aadarsh Unni Wilson.
 - **Result cards**: what a tool finds is also shown as a card above the reply: photo thumbnails (tap to open in your gallery), files, calendar events, and a timer you started. The pictures are shown on screen only and never go to the model.
 - **Paste**: the + menu has Paste for copied text or a picture, and a keyboard can paste a picture into the message box.
 - **MCP servers**: add an MCP server by its web address (Settings, MCP servers) and its tools join the chat. Read-only tools run at once; anything else asks you first. Works best with Gemma 4.
-- **Speak a message**: the microphone button writes what you say into the message box, on the phone.
+- **Speak a message**: the microphone button writes what you say into the message box, with the words appearing as you speak. You choose the engine in Settings, Speech to text: the app's own models or the phone's offline recognizer (both stay on the phone), or the phone's online voice typing, which may send your voice to Google or Samsung.
 - **Memory notes** that carry across chats, under your control.
-- **Transcribe**: speak or pick an audio file. Qwen3-ASR for English, Hindi and more; Omnilingual ASR for Malayalam, Tamil and other Indian languages, found automatically.
+- **Transcribe**: speak or pick an audio file. Qwen3-ASR for English, Hindi and more; Omnilingual ASR for Malayalam, Tamil and other Indian languages, found automatically. The Transcribe screen has the same engine choice.
 - **JSON mode**: replies forced to match a schema.
 - **Models in `LocalChat/models`** on your phone, where you can see them (needs All files access), or inside the app.
 - **Report a reply** that is harmful or wrong; reports stay on your phone.
@@ -137,7 +137,7 @@ Omnilingual picks the writing system itself, and its Hindi errors come mostly fr
 | Permission | Why | When |
 |---|---|---|
 | All files access | To keep models in `LocalChat/models`, where you can see and manage them. It also lets the file search tool look at file names when you ask the assistant to find a file; the app never reads what is inside your other files. | Only if you switch it on. |
-| Microphone | To turn speech into text, in Transcribe and with the microphone button. The sound is processed on the phone. | Only while you record. |
+| Microphone | To turn speech into text, in Transcribe and with the microphone button. The sound is processed on the phone, unless you choose the phone's online engine: then Google or Samsung's voice typing service writes it down. | Only while you record. |
 | Contacts | So the model can look up a name you asked about. | Only when a reply uses the contacts tool, after you allow it. |
 | Calendar | So the model can read your events for a question you asked. | Same. |
 | Photos | So the assistant can find photos by name, album or date. It sees the names, dates and albums, not the pictures. | Only when a reply uses photo search, after you allow it. |
