@@ -154,12 +154,13 @@ Local Chat checks this repository for a newer release at most once a day when it
 
 ## Privacy
 
-In short: there is no account, no server of ours, no ads, no analytics and no crash reporting. Your chats, memory notes, pictures, recordings, calendar, contacts and reminders stay on the phone.
+In short: there is no account, no server of ours, no ads, no analytics and no crash reporting. Your chats, memory notes, pictures, recordings, calendar, contacts and reminders stay on the phone (your voice too, unless you choose the phone's online speech engine).
 
 The app goes online in only these cases:
 1. **Model downloads and link checks** (Hugging Face), only when you start them.
 2. **The update check** (GitHub), once a day when the app opens, or when you tap Check for updates. You can switch it off.
 3. **MCP servers**, only if you add one yourself in Settings, MCP servers. When a reply uses one of its tools, the app sends that tool's name and the words the model wrote for it (which can include words from your message) to that server over https, and the server's answer comes back and is saved in the chat. Tools that change something ask you first. A key you type for a server is stored encrypted on the phone and sent only to that server. The app never adds a server itself.
+4. **The phone's online speech engine**, only if you choose "Phone, online" in Settings, Speech to text: your voice is then sent to the phone's voice typing service (Google or Samsung), under their policy. The other two engines (the app's own models, the phone's offline recognizer) stay on the phone.
 
 Web search and maps are not the app going online: after you tap Confirm, your browser or map app opens with the words the model wrote, and that app does the rest.
 
